@@ -58,6 +58,11 @@ COPY --from=frontend /app/public/build /app/public/build
 COPY docker/Caddyfile /etc/caddy/Caddyfile
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
+# Strip file capabilities (cap_net_bind_service) so restricted runtimes like Render can exec frankenphp on port 8000.
+RUN cp /usr/local/bin/frankenphp /usr/local/bin/frankenphp.nocap \
+    && mv /usr/local/bin/frankenphp.nocap /usr/local/bin/frankenphp \
+    && chmod +x /usr/local/bin/frankenphp
+
 RUN chmod +x /usr/local/bin/entrypoint.sh \
     && mkdir -p \
         storage/app/public \
