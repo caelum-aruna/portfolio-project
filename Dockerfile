@@ -29,7 +29,7 @@ RUN composer install \
     --no-interaction
 
 COPY . .
-RUN composer dump-autoload --optimized --no-dev --no-scripts
+RUN composer dump-autoload --optimize --no-dev --no-scripts
 
 FROM node:24-alpine AS frontend
 
