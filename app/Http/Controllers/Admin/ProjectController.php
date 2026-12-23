@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
@@ -32,11 +33,13 @@ class ProjectController extends Controller
             'is_featured' => ['boolean'],
             'order' => ['integer'],
             'thumbnail' => ['nullable'],
+            'thumbnail_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
         ]);
 
         if ($request->hasFile('thumbnail_file')) {
-            $path = $request->file('thumbnail_file')->store('projects', 'public');
-            $validated['thumbnail'] = '/storage/'.$path;
+            $disk = (string) config('filesystems.media', 'public');
+            $path = $request->file('thumbnail_file')->store('projects', $disk);
+            $validated['thumbnail'] = Storage::disk($disk)->url($path);
         }
 
         if (is_string($validated['tech_stack'] ?? null)) {
@@ -63,11 +66,13 @@ class ProjectController extends Controller
             'is_featured' => ['boolean'],
             'order' => ['integer'],
             'thumbnail' => ['nullable', 'string'],
+            'thumbnail_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
         ]);
 
         if ($request->hasFile('thumbnail_file')) {
-            $path = $request->file('thumbnail_file')->store('projects', 'public');
-            $validated['thumbnail'] = '/storage/'.$path;
+            $disk = (string) config('filesystems.media', 'public');
+            $path = $request->file('thumbnail_file')->store('projects', $disk);
+            $validated['thumbnail'] = Storage::disk($disk)->url($path);
         }
 
         if (is_string($validated['tech_stack'] ?? null)) {

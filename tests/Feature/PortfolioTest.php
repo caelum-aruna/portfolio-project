@@ -2,8 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\ProfileSetting;
+use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
@@ -87,5 +91,101 @@ class PortfolioTest extends TestCase
         $this->assertDatabaseHas('projects', [
             'title' => 'Sample Super App',
         ]);
+    }
+
+    public function test_admin_can_upload_project_thumbnail_to_configured_media_disk(): void
+    {
+        Storage::fake('r2');
+        config(['filesystems.media' => 'r2']);
+
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('thumb.jpg');
+
+        $response = $this->actingAs($user)->post('/admin/projects', [
+            'title' => 'Cloud Portfolio',
+            'category' => 'Full Stack',
+            'description' => 'Project stored on R2',
+            'thumbnail_file' => $file,
+        ]);
+
+        $response->assertSessionHasNoErrors();
+
+        $project = Project::where('title', 'Cloud Portfolio')->firstOrFail();
+        $storedPath = 'projects/'.$file->hashName();
+
+        Storage::disk('r2')->assertExists($storedPath);
+        $this->assertSame(Storage::disk('r2')->url($storedPath), $project->thumbnail);
+    }
+
+    public function test_admin_can_update_project_thumbnail_on_configured_media_disk(): void
+    {
+        Storage::fake('r2');
+        config(['filesystems.media' => 'r2']);
+
+        $user = User::factory()->create();
+        $project = Project::create([
+            'title' => 'Existing App',
+            'slug' => 'existing-app',
+            'category' => 'Web',
+            'description' => 'Initial description',
+        ]);
+        $file = UploadedFile::fake()->image('updated.png');
+
+        $response = $this->actingAs($user)->put('/admin/projects/'.$project->id, [
+            'title' => 'Existing App',
+            'category' => 'Web',
+            'description' => 'Updated description',
+            'thumbnail_file' => $file,
+        ]);
+
+        $response->assertSessionHasNoErrors();
+
+        $project->refresh();
+        $storedPath = 'projects/'.$file->hashName();
+
+        Storage::disk('r2')->assertExists($storedPath);
+        $this->assertSame(Storage::disk('r2')->url($storedPath), $project->thumbnail);
+    }
+
+    public function test_admin_can_upload_hero_image_to_configured_media_disk(): void
+    {
+        Storage::fake('r2');
+        config(['filesystems.media' => 'r2']);
+
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('hero.webp');
+
+        $response = $this->actingAs($user)->post('/admin/settings', [
+            'hero_image_file' => $file,
+        ]);
+
+        $response->assertSessionHasNoErrors();
+
+        $storedPath = 'profile/'.$file->hashName();
+        Storage::disk('r2')->assertExists($storedPath);
+        $this->assertSame(
+            Storage::disk('r2')->url($storedPath),
+            ProfileSetting::getVal('hero_image'),
+        );
+    }
+
+    public function test_admin_upload_rejects_non_image_files(): void
+    {
+        Storage::fake('r2');
+        config(['filesystems.media' => 'r2']);
+
+        $user = User::factory()->create();
+        $invalidFile = UploadedFile::fake()->create('script.php', 10, 'application/x-php');
+
+        $this->actingAs($user)->post('/admin/projects', [
+            'title' => 'Bad Upload',
+            'category' => 'Web',
+            'description' => 'Should fail validation',
+            'thumbnail_file' => $invalidFile,
+        ])->assertSessionHasErrors('thumbnail_file');
+
+        $this->actingAs($user)->post('/admin/settings', [
+            'hero_image_file' => $invalidFile,
+        ])->assertSessionHasErrors('hero_image_file');
     }
 }

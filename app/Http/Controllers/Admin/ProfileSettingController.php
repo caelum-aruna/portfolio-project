@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ProfileSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class ProfileSettingController extends Controller
@@ -25,11 +26,16 @@ class ProfileSettingController extends Controller
 
     public function update(Request $request)
     {
+        $request->validate([
+            'hero_image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
+        ]);
+
         $data = $request->except(['_token', 'hero_image_file']);
 
         if ($request->hasFile('hero_image_file')) {
-            $path = $request->file('hero_image_file')->store('profile', 'public');
-            $data['hero_image'] = '/storage/'.$path;
+            $disk = (string) config('filesystems.media', 'public');
+            $path = $request->file('hero_image_file')->store('profile', $disk);
+            $data['hero_image'] = Storage::disk($disk)->url($path);
         }
 
         foreach ($data as $key => $val) {
