@@ -57,7 +57,7 @@ const copyEmail = () => {
 </script>
 
 <template>
-    <section id="contact" class="py-24 relative bg-zinc-50 dark:bg-zinc-900/50 border-t border-zinc-200 dark:border-zinc-800/80">
+    <section id="contact" class="py-24 relative bg-zinc-50/50 dark:bg-zinc-900/30 border-t border-zinc-200/80 dark:border-zinc-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Section Header -->

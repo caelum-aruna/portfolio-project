@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
             'hero_image' => '/images/hero-image.png',
             'tech_image' => '/images/tech-stack.png',
             'socials' => [
-                'github' => 'https://github.com',
+                'github' => 'https://github.com/Muh-Ikbal',
                 'linkedin' => 'https://linkedin.com',
                 'instagram' => 'https://instagram.com',
                 'twitter' => 'https://x.com',

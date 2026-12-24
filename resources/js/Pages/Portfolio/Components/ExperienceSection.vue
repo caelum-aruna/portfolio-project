@@ -16,7 +16,7 @@ const props = defineProps({
 </script>
 
 <template>
-    <section id="experience" class="py-24 relative bg-white dark:bg-zinc-950">
+    <section id="experience" class="py-24 relative bg-transparent">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Section Header -->

@@ -3,10 +3,10 @@ import { ref } from 'vue';
 import { 
     ArrowRight, 
     Download, 
-    Sparkles, 
     Check, 
     Copy 
 } from 'lucide-vue-next';
+import CodeShowcase from './CodeAnimation/CodeShowcase.vue';
 
 const props = defineProps({
     profile: {
@@ -36,14 +36,7 @@ const copyEmail = () => {
                 <!-- Left Column: Intro & Headline -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     
-                    <!-- Availability Pill Badge -->
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 text-xs font-medium font-sans">
-                        <span class="flex h-2 w-2 relative">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        <span>{{ profile.availability || 'Available for Freelance & Full-time' }}</span>
-                    </div>
+                 
 
                     <!-- Main Headline with Syne Font -->
                     <div class="space-y-2">
@@ -51,9 +44,9 @@ const copyEmail = () => {
                             {{ profile.greeting || 'Hello, I am' }}
                         </p>
                         <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.08]">
-                            <span>{{ profile.name?.split(' ')[0] || 'Ikbal' }}</span>
-                            <span class="block text-indigo-600 dark:text-indigo-400">
-                                {{ profile.name?.split(' ').slice(1).join(' ') || 'Muhammad' }}
+                            <!-- <span>{{ profile.name}}</span> -->
+                            <span class="block fx-name">
+                                {{ profile.name }}
                             </span>
                         </h1>
                     </div>
@@ -145,29 +138,10 @@ const copyEmail = () => {
                     </div>
                 </div>
 
-                <!-- Right Column: Solid Clean Profile Card -->
+                <!-- Right Column: Animated Code Showcase -->
                 <div class="lg:col-span-5 relative flex items-center justify-center">
-                    
-                    <div class="relative w-full max-w-[360px] sm:max-w-[390px] p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-lg">
-                        
-                        <!-- Image Container -->
-                        <div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700/60">
-                            <img 
-                                :src="profile.hero_image || '/images/hero-image.png'" 
-                                :alt="profile.name || 'Ikbal Muhammad'"
-                                class="w-full h-full object-cover object-center"
-                                onerror="this.src='/images/hero-image.png'"
-                            />
-                            
-                            <!-- Bottom Tag inside Image -->
-                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
-                                <div class="flex items-center gap-1.5 bg-zinc-950/80 px-3 py-1.5 rounded-lg border border-white/10">
-                                    <Sparkles class="w-3.5 h-3.5 text-amber-400" />
-                                    <!-- <span class="font-medium font-sans">Laravel & Vue 3 Architect</span> -->
-                                </div>
-                            </div>
-                        </div>
-
+                    <div class="relative w-full max-w-[480px] rounded-2xl fx-tilt">
+                        <CodeShowcase />
                     </div>
                 </div>
 

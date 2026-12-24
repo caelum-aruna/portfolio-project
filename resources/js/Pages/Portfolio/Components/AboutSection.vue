@@ -9,6 +9,7 @@ import {
     Zap, 
     Cpu
 } from 'lucide-vue-next';
+import GithubContributions from './GithubContributions/GithubContributions.vue';
 
 const props = defineProps({
     profile: {
@@ -41,7 +42,7 @@ const highlights = [
 </script>
 
 <template>
-    <section id="about" class="py-24 relative bg-zinc-50 dark:bg-zinc-900/50 border-y border-zinc-200 dark:border-zinc-800/80">
+    <section id="about" class="py-24 relative bg-zinc-50/50 dark:bg-zinc-900/30 border-y border-zinc-200/80 dark:border-zinc-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Section Header -->
@@ -155,22 +156,8 @@ const highlights = [
                         </div>
                     </div>
 
-                    <!-- Tech Stack Showcase Graphic -->
-                    <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 shadow-sm space-y-4 text-white">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Tech Stack Overview</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-zinc-800 text-zinc-300 border border-zinc-700">Modern Architecture</span>
-                        </div>
-                        <img 
-                            src="/images/tech-stack.png" 
-                            alt="Ikbal Tech Stack Ecosystem" 
-                            class="w-full h-auto rounded-xl border border-zinc-800 object-contain max-h-48"
-                            onerror="this.style.display='none'"
-                        />
-                        <p class="font-sans text-xs text-zinc-400">
-                            Integrated frameworks and database technologies used for enterprise-grade web applications.
-                        </p>
-                    </div>
+                    <!-- GitHub Contributions Wave Graphic -->
+                    <GithubContributions :github-url="profile.socials?.github" compact />
 
                 </div>
 
