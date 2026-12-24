@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
+import './contributions.css';
 import ContributionHeader from './ContributionHeader.vue';
 import {
     LEVEL_CLASSES,
@@ -131,24 +132,6 @@ const monthLabelForWeek = (weekIndex) => {
 </template>
 
 <style scoped>
-.contrib-level-0 { background-color: #ebedf0; }
-.contrib-level-1 { background-color: #9be9a8; }
-.contrib-level-2 { background-color: #40c463; }
-.contrib-level-3 { background-color: #30a14e; }
-.contrib-level-4 {
-    background-color: #216e39;
-    box-shadow: 0 0 6px rgba(45, 164, 78, 0.45);
-}
-
-:global(.dark) .contrib-level-0 { background-color: #161b22; }
-:global(.dark) .contrib-level-1 { background-color: #0e4429; }
-:global(.dark) .contrib-level-2 { background-color: #006d32; }
-:global(.dark) .contrib-level-3 { background-color: #26a641; }
-:global(.dark) .contrib-level-4 {
-    background-color: #39d353;
-    box-shadow: 0 0 6px rgba(57, 211, 83, 0.65);
-}
-
 @keyframes contribWaveActive {
     0%, 100% {
         opacity: 0.45;
