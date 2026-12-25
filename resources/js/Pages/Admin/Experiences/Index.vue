@@ -136,7 +136,11 @@ const deleteExperience = (exp) => {
                                 <td class="py-4 px-6">
                                     <span 
                                         class="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium"
-                                        :class="e.type === 'education' ? 'bg-cyan-500/10 text-cyan-500' : 'bg-indigo-500/10 text-indigo-500'"
+                                        :class="{
+                                            'bg-cyan-500/10 text-cyan-500': e.type === 'education',
+                                            'bg-violet-500/10 text-violet-500': e.type === 'certification',
+                                            'bg-indigo-500/10 text-indigo-500': e.type !== 'education' && e.type !== 'certification',
+                                        }"
                                     >
                                         {{ e.type }}
                                     </span>
@@ -232,6 +236,7 @@ const deleteExperience = (exp) => {
                                         <option value="work">Work Experience</option>
                                         <option value="education">Education</option>
                                         <option value="organization">Organization</option>
+                                        <option value="certification">Certification</option>
                                     </select>
                                 </div>
 

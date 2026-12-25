@@ -1,11 +1,7 @@
 <script setup>
-import { 
-    Briefcase, 
-    GraduationCap, 
-    Calendar, 
-    Building2, 
-    Milestone
-} from 'lucide-vue-next';
+import { computed, ref } from 'vue';
+import { Award, Briefcase, GraduationCap, Milestone } from 'lucide-vue-next';
+import ProgressTimeline from './Timeline/ProgressTimeline.vue';
 
 const props = defineProps({
     experiences: {
@@ -13,79 +9,95 @@ const props = defineProps({
         required: true,
     },
 });
+
+const tabs = [
+    {
+        id: 'experience',
+        label: 'Experience',
+        icon: Briefcase,
+        emptyText: 'No work experience entries yet.',
+    },
+    {
+        id: 'education',
+        label: 'Education',
+        icon: GraduationCap,
+        emptyText: 'No education entries yet.',
+    },
+    {
+        id: 'certification',
+        label: 'Certification',
+        icon: Award,
+        emptyText: 'No certifications added yet.',
+    },
+];
+
+const activeTab = ref('experience');
+
+const activeTabConfig = computed(
+    () => tabs.find((tab) => tab.id === activeTab.value) ?? tabs[0],
+);
+
+const filteredItems = computed(() => {
+    if (activeTab.value === 'education') {
+        return props.experiences.filter((item) => item.type === 'education');
+    }
+    if (activeTab.value === 'certification') {
+        return props.experiences.filter((item) => item.type === 'certification');
+    }
+    return props.experiences.filter(
+        (item) => item.type !== 'education' && item.type !== 'certification',
+    );
+});
 </script>
 
 <template>
     <section id="experience" class="py-24 relative bg-transparent">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+            <div class="text-center max-w-3xl mx-auto space-y-3 mb-10">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-mono font-semibold uppercase tracking-wider">
                     <Milestone class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                    <span>Career & Journey</span>
+                    <span>Career &amp; Journey</span>
                 </div>
                 <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-                    Professional Experience & Education
+                    Experience &amp; Education
                 </h2>
                 <p class="font-sans text-base sm:text-lg text-zinc-600 dark:text-zinc-400">
-                    A chronicle of roles, academic milestones, and hands-on software development milestones.
+                    A chronicle of roles, academic milestones, and certifications along my engineering path.
                 </p>
             </div>
 
-            <!-- Timeline Container -->
-            <div class="relative border-l-2 border-zinc-200 dark:border-zinc-800 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-10">
-                
-                <div 
-                    v-for="(item, idx) in experiences" 
-                    :key="item.id"
-                    class="relative group"
+            <!-- Filter Tabs -->
+            <div class="flex justify-center mb-12">
+                <div
+                    role="tablist"
+                    aria-label="Filter journey by category"
+                    class="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800"
                 >
-                    <!-- Timeline Node Indicator -->
-                    <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white dark:bg-zinc-900 border-2 border-indigo-600 flex items-center justify-center shadow-sm">
-                        <component 
-                            :is="item.type === 'education' ? GraduationCap : Briefcase" 
-                            class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600 dark:text-indigo-400" 
-                        />
-                    </div>
-
-                    <!-- Content Card -->
-                    <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm transition-colors hover:border-zinc-300 dark:hover:border-zinc-700">
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
-                            <div>
-                                <span 
-                                    class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider mb-1"
-                                    :class="item.type === 'education' ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700' : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800'"
-                                >
-                                    {{ item.type === 'education' ? 'Academic Milestone' : 'Work Experience' }}
-                                </span>
-                                <h3 class="font-heading text-xl font-bold text-zinc-900 dark:text-white">
-                                    {{ item.position }}
-                                </h3>
-                            </div>
-
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
-                                <Calendar class="w-3.5 h-3.5 text-indigo-500" />
-                                {{ item.period }}
-                            </span>
-                        </div>
-
-                        <!-- Company / Institution -->
-                        <div class="flex items-center gap-2 text-sm font-semibold font-sans text-indigo-600 dark:text-indigo-400 mb-3">
-                            <Building2 class="w-4 h-4" />
-                            <span>{{ item.company }}</span>
-                        </div>
-
-                        <!-- Description -->
-                        <p class="font-sans text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                            {{ item.description }}
-                        </p>
-                    </div>
-
+                    <button
+                        v-for="tab in tabs"
+                        :key="tab.id"
+                        type="button"
+                        role="tab"
+                        :aria-selected="activeTab === tab.id"
+                        @click="activeTab = tab.id"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold font-sans transition-all duration-200"
+                        :class="activeTab === tab.id
+                            ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/30'
+                            : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800/70'"
+                    >
+                        <component :is="tab.icon" class="w-4 h-4" />
+                        <span>{{ tab.label }}</span>
+                    </button>
                 </div>
-
             </div>
 
+            <!-- Vertical Progress Timeline -->
+            <ProgressTimeline
+                :key="activeTab"
+                :items="filteredItems"
+                :empty-text="activeTabConfig.emptyText"
+            />
         </div>
     </section>
 </template>

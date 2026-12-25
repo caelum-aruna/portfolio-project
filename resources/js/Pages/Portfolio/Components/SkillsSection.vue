@@ -51,7 +51,7 @@ const getCategoryCount = (cat) => {
                     <span>Skills & Expertise</span>
                 </div>
                 <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-                    Technologies I Use to Build the Web
+                    Technologies I Use to Build the App
                 </h2>
                 <p class="font-sans text-base sm:text-lg text-zinc-600 dark:text-zinc-400">
                     A comprehensive toolkit refined through production projects, continuous learning, and architecture best practices.

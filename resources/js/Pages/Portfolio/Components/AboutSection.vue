@@ -10,6 +10,7 @@ import {
     Cpu
 } from 'lucide-vue-next';
 import GithubContributions from './GithubContributions/GithubContributions.vue';
+import CatMascot from './CatMascot/CatMascot.vue';
 
 const props = defineProps({
     profile: {
@@ -43,6 +44,9 @@ const highlights = [
 
 <template>
     <section id="about" class="py-24 relative bg-zinc-50/50 dark:bg-zinc-900/30 border-y border-zinc-200/80 dark:border-zinc-800/80">
+        <!-- Cat mascot peeking on top of the About Me border -->
+        <CatMascot />
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Section Header -->

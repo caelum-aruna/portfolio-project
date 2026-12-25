@@ -25,7 +25,7 @@ class ExperienceController extends Controller
             'company' => ['required', 'string', 'max:150'],
             'period' => ['required', 'string', 'max:100'],
             'description' => ['required', 'string'],
-            'type' => ['required', 'string', 'in:work,education,organization'],
+            'type' => ['required', 'string', 'in:work,education,organization,certification'],
             'order' => ['integer'],
         ]);
 
@@ -41,7 +41,7 @@ class ExperienceController extends Controller
             'company' => ['required', 'string', 'max:150'],
             'period' => ['required', 'string', 'max:100'],
             'description' => ['required', 'string'],
-            'type' => ['required', 'string', 'in:work,education,organization'],
+            'type' => ['required', 'string', 'in:work,education,organization,certification'],
             'order' => ['integer'],
         ]);
 
